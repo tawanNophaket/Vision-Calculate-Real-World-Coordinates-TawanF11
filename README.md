@@ -1,5 +1,27 @@
 # Vision Calculate X, Y, Z Real World Coordinates
 
+## Implementation Status (Camera Calibration Module)
+
+This repository is a coursework/club fork of [Lworakan/Vision-Calculate-Real-World-Coordinates](https://github.com/Lworakan/Vision-Calculate-Real-World-Coordinates) (October 2024). It contains Tawan's work-in-progress OpenCV camera calibration script ([calibration_camera_from_image_folder.py](calibration_camera_from_image_folder.py)) and a short progress note ([ProgressExplain](ProgressExplain)). The downstream colored ball detector and 3D depth estimation stages outlined in the upstream assignment brief below were not finalized in this repository.
+
+### What `calibration_camera_from_image_folder.py` Does
+
+- Loads chessboard calibration photos from a local `calibration_img/` folder using a `9x6` inner-corner pattern.
+- Detects chessboard corners with `cv2.findChessboardCorners`, refines corner locations to sub-pixel accuracy with `cv2.cornerSubPix`, and writes annotated preview images to `calibration_draw/`.
+- Runs `cv2.calibrateCamera` (Zhang's method) to estimate intrinsic focal lengths (`fx, fy`), optical center (`cx, cy`), and radial/tangential lens distortion coefficients (`k1, k2, k3, p1, p2`), saving the outputs to `camera_mtx.npy` and `camera_dist.npy`.
+
+### Quick Run
+
+```bash
+pip install opencv-python numpy
+# Place chessboard calibration photos inside ./calibration_img/
+python calibration_camera_from_image_folder.py
+```
+
+---
+
+## Upstream Assignment Brief
+
 ### Weekly progress : 
 Please submit the mission progress report weekly, with the count beginning on Monday.
 https://drive.google.com/drive/folders/1GHSxOlMksPtX5ELdGl0nE9wDlvAI7Dgg?usp=sharing
